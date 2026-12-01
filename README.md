@@ -2,31 +2,31 @@
 
 Sajt aplikacije Family Tree Atlas: početna strana i politika privatnosti. U fazi 7 ovde dolazi i web aplikacija (PWA).
 
-Sajt: https://familytreeatlas.aleksandar-djordjevic90.workers.dev (kasnije `familytreeatlas.app`)
+Sajt: https://familytreeatlas.pages.dev (kasnije `familytreeatlas.app`)
 
 ## Šta je gde
 
 | Deo | Gde |
 |---|---|
-| **Sajt i politika privatnosti** | ovaj repo, `public/`; objavljuje ga Cloudflare (Worker sa statičnim fajlovima) |
+| **Sajt i politika privatnosti** | ovaj repo, `public/`; objavljuje ga Cloudflare Pages |
 | **Android aplikacija, `core`, specifikacija** | lokalni repo `FamilyTreeAtlas` (roditeljski folder); nije na GitHub-u |
 | **Web aplikacija (faza 7)** | ovaj repo: React, TypeScript, Vite |
 
 ```
 FamilyTreeAtlas/            lokalni git: Android (app/), core/, spec/, store/, tools/
-└── web/                    ovaj repo → GitHub → Cloudflare
+└── web/                    ovaj repo → GitHub → Cloudflare Pages
     └── public/             statični fajlovi: index.html, privacy/, _headers
 ```
 
 ## Deploy
 
-`git push` na `main` pokreće build na Cloudflare-u i nova verzija je na sajtu za minut-dva.
+`git push` na `main` pokreće Cloudflare Pages i nova verzija je na sajtu za minut-dva.
 
-Na Cloudflare-u je Worker `familytreeatlas` (Workers & Pages) koji služi samo statične fajlove iz `public/`, po `wrangler.jsonc`. Adresa sadrži ime Cloudflare naloga; menja se u Workers & Pages › Subdomain, ili kasnije pravim domenom.
+Podešavanja na Cloudflare-u (Workers & Pages › projekat `familytreeatlas` › Settings › Build), kao kod Saldo-a:
 
-Povezivanje sa ovim repo-om (jednom): Workers & Pages › `familytreeatlas` › Settings › Build › Git repository › Connect, repo `ruperstilcki/familytreeatlas`, grana `main`, build komanda prazna, deploy komanda `npx wrangler deploy`.
-
-Provera pre push-a: `npx wrangler deploy --dry-run`.
+- build komanda: prazno (sajt nema build);
+- izlaz (build output directory): `public`;
+- root directory: prazno.
 
 `public/_headers` zabranjuje skripte i spoljne resurse. Kad stigne web aplikacija, to se menja zajedno sa build-om.
 
