@@ -2,31 +2,27 @@
 
 Sajt aplikacije Family Tree Atlas: početna strana i politika privatnosti. U fazi 7 ovde dolazi i web aplikacija (PWA).
 
-Sajt: https://familytreeatlas.pages.dev (kasnije `familytreeatlas.app`)
+Sajt: https://familytreeatlas.aleksandar-djordjevic90.workers.dev (kasnije `familytreeatlas.app`)
 
 ## Šta je gde
 
 | Deo | Gde |
 |---|---|
-| **Sajt i politika privatnosti** | ovaj repo, `public/`; objavljuje ga Cloudflare Pages |
+| **Sajt i politika privatnosti** | ovaj repo, `public/`; objavljuje ga Cloudflare (Worker sa statičnim fajlovima) |
 | **Android aplikacija, `core`, specifikacija** | lokalni repo `FamilyTreeAtlas` (roditeljski folder); nije na GitHub-u |
 | **Web aplikacija (faza 7)** | ovaj repo: React, TypeScript, Vite |
 
 ```
 FamilyTreeAtlas/            lokalni git: Android (app/), core/, spec/, store/, tools/
-└── web/                    ovaj repo → GitHub → Cloudflare Pages
+└── web/                    ovaj repo → GitHub → Cloudflare
     └── public/             statični fajlovi: index.html, privacy/, _headers
 ```
 
 ## Deploy
 
-`git push` na `main` pokreće Cloudflare Pages i nova verzija je na sajtu za minut-dva.
+`git push` na `main` pokreće build na Cloudflare-u i nova verzija je na sajtu za minut-dva.
 
-Podešavanja na Cloudflare-u (Workers & Pages › projekat `familytreeatlas` › Settings › Build):
-
-- build komanda: prazno (sajt nema build);
-- izlaz (build output directory): `public`;
-- root directory: prazno.
+Na Cloudflare-u je Worker `familytreeatlas` (Workers & Pages), povezan sa ovim repo-om, i služi samo statične fajlove iz `public/`. Adresa sadrži ime Cloudflare naloga; menja se u Workers & Pages › Subdomain, ili kasnije pravim domenom.
 
 `public/_headers` zabranjuje skripte i spoljne resurse. Kad stigne web aplikacija, to se menja zajedno sa build-om.
 
