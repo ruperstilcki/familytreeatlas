@@ -22,7 +22,11 @@ FamilyTreeAtlas/            lokalni git: Android (app/), core/, spec/, store/, t
 
 `git push` na `main` pokreće build na Cloudflare-u i nova verzija je na sajtu za minut-dva.
 
-Na Cloudflare-u je Worker `familytreeatlas` (Workers & Pages), povezan sa ovim repo-om, i služi samo statične fajlove iz `public/`. Adresa sadrži ime Cloudflare naloga; menja se u Workers & Pages › Subdomain, ili kasnije pravim domenom.
+Na Cloudflare-u je Worker `familytreeatlas` (Workers & Pages) koji služi samo statične fajlove iz `public/`, po `wrangler.jsonc`. Adresa sadrži ime Cloudflare naloga; menja se u Workers & Pages › Subdomain, ili kasnije pravim domenom.
+
+Povezivanje sa ovim repo-om (jednom): Workers & Pages › `familytreeatlas` › Settings › Build › Git repository › Connect, repo `ruperstilcki/familytreeatlas`, grana `main`, build komanda prazna, deploy komanda `npx wrangler deploy`.
+
+Provera pre push-a: `npx wrangler deploy --dry-run`.
 
 `public/_headers` zabranjuje skripte i spoljne resurse. Kad stigne web aplikacija, to se menja zajedno sa build-om.
 
