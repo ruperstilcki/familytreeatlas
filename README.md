@@ -9,11 +9,11 @@ Sajt: https://familytreeatlas.pages.dev (kasnije `familytreeatlas.app`)
 | Deo | Gde |
 |---|---|
 | **Sajt i politika privatnosti** | ovaj repo, `public/`; objavljuje ga Cloudflare Pages |
-| **Android aplikacija, `core`, specifikacija** | lokalni repo `FamilyTreeAtlas` (roditeljski folder); nije na GitHub-u |
+| **Android aplikacija, `core`, specifikacija** | repo `FamilyTreeAtlas` (roditeljski folder), na GitHub-u `ruperstilcki/familytreeatlas-android` |
 | **Web aplikacija (faza 7)** | ovaj repo: React, TypeScript, Vite |
 
 ```
-FamilyTreeAtlas/            lokalni git: Android (app/), core/, spec/, store/, tools/
+FamilyTreeAtlas/            Android repo (GitHub ruperstilcki/familytreeatlas-android): app/, core/, spec/, store/, tools/
 └── web/                    ovaj repo → GitHub → Cloudflare Pages
     └── public/             statični fajlovi: index.html, privacy/, _headers
 ```
@@ -34,13 +34,13 @@ Podešavanja na Cloudflare-u (Workers & Pages › projekat `familytreeatlas` ›
 
 - Bez Android koda, ključeva i ličnih podataka. Stabla (`.ged`, `.fta.zip`) ne ulaze ovde ni kao primeri.
 - Politika privatnosti (`public/privacy/`) mora da prati aplikaciju: svaka nova funkcija koja šalje podatke sa telefona prvo se upiše ovde.
-- Ikonica `public/icon.png` se pravi sa `tools/make_icons.py` u lokalnom repo-u.
+- Ikonica `public/icon.png` se pravi sa `tools/make_icons.py` u Android repo-u.
 
 ## Faza 7: web aplikacija
 
 Plan, da se ništa ne piše dva puta:
 
-- Logika (GEDCOM, raspored stabla, spajanje) je u Kotlin modulu `core` u lokalnom repo-u. Gradle je prevodi u JavaScript sa TypeScript tipovima.
+- Logika (GEDCOM, raspored stabla, spajanje) je u Kotlin modulu `core` u Android repo-u. Gradle je prevodi u JavaScript sa TypeScript tipovima.
 - Prevedeni `core` se kopira ovde (npr. `vendor/familytreeatlas-core/`) i commit-uje. Tako Cloudflare gradi samo `npm run build`, bez Jave i Gradle-a.
 - Vite projekat koristi `public/` kao i sada, pa početna strana i politika ostaju na istim adresama.
 - Cloudflare podešavanja se tada menjaju u `npm run build` i izlaz `dist`.
